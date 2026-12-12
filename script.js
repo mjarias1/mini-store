@@ -415,6 +415,16 @@ checkoutForm.addEventListener("submit", (event) => {
     checkoutMessage.className = "checkout-message checkout-error";
     return;
   }
+
+  const count = cart.getItemCount();
+  const total = cart.getTotal();
+  checkoutMessage.textContent =
+    `Thanks! Your order of ${count} item(s) totaling $${total.toFixed(2)} has been placed.`;
+  checkoutMessage.className = "checkout-message checkout-success";
+
+  cart.items = [];
+  cart.render();
+  checkoutForm.reset();
 });
 
 /* ---- Kick things off ----------------------------------------------------- */
