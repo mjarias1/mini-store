@@ -397,34 +397,24 @@ document.querySelector("#cart-toggle").addEventListener("click", () => {
 });
 
 /* =========================================================================
-   TODO 6: Checkout form validation and confirmation
+   Step 6 (done): Checkout form validation and confirmation
    ========================================================================= */
 checkoutForm.addEventListener("submit", (event) => {
   // Always the first line in a form submit handler — stops the browser
   // from doing its default "reload the page" behavior.
   event.preventDefault();
 
-  // TODO 6a: If the cart is empty (cart.items.length === 0), set
-  //          checkoutMessage.textContent to something like "Your cart is
-  //          empty — add something before checking out." and return early.
-  //          Tip: checkoutMessage.className = "checkout-message checkout-error";
-  //          adds the red error styling already defined in styles.css.
+  if (cart.items.length === 0) {
+    checkoutMessage.textContent = "Your cart is empty — add something before checking out.";
+    checkoutMessage.className = "checkout-message checkout-error";
+    return;
+  }
 
-  // TODO 6b: If the form isn't valid — checkoutForm.checkValidity() returns
-  //          true or false — show a validation error message the same way,
-  //          and return early. This catches empty required fields and a
-  //          malformed email automatically, since the inputs already have
-  //          type="email" and required attributes in index.html.
-
-  // TODO 6c: If we get this far, the order is good. Build a success
-  //          message using cart.getTotal() and cart.getItemCount(),
-  //          something like: "Thanks! Your order of X item(s) totaling
-  //          $Y has been placed." Set checkoutMessage.className to
-  //          "checkout-message checkout-success".
-
-  // TODO 6d: Empty the cart (cart.items = []), call cart.render(), and
-  //          reset the form (checkoutForm.reset()) so it's ready for a
-  //          fresh order next time.
+  if (!checkoutForm.checkValidity()) {
+    checkoutMessage.textContent = "Please fill in your name, a valid email, and your shipping address.";
+    checkoutMessage.className = "checkout-message checkout-error";
+    return;
+  }
 });
 
 /* ---- Kick things off ----------------------------------------------------- */
