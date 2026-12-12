@@ -104,7 +104,20 @@ const cart = {
    *   - Don't forget to call `this.render()`.
    */
   decreaseItem(id) {
-    // TODO: your code here
+    const existing = this.items.find((i) => i.id === id);
+
+    if (!existing) {
+      console.warn(`decreaseItem: no item with id ${id} in the cart.`);
+      return;
+    }
+
+    existing.quantity--;
+
+    if (existing.quantity <= 0) {
+      this.items = this.items.filter((i) => i.id !== id);
+    }
+
+    this.render();
   },
 
   /**
@@ -114,7 +127,8 @@ const cart = {
    * without the matching id, plus a call to `this.render()`.
    */
   removeItem(id) {
-    // TODO: your code here
+    this.items = this.items.filter((i) => i.id !== id);
+    this.render();
   },
 
   /**
