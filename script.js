@@ -73,6 +73,11 @@ const cart = {
    * of this exact find-or-push pattern, applied to a different scenario.
    */
   addItem(product) {
+    if (!product.inStock) {
+      console.warn(`"${product.name}" is out of stock, not added.`);
+      return;
+    }
+
     const existing = this.items.find((i) => i.id === product.id);
 
     if (existing) {
@@ -141,7 +146,8 @@ const cart = {
    * for "combine every item in an array into one single number."
    */
   getTotal() {
-    return this.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    const total = this.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    return Math.round(total * 100) / 100;
   },
 
   /**
